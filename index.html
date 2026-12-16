@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Warehouse Inventory Alerts — Reorder Automation</title>
 <meta name="description" content="Monitor SKU stock, reorder points and supplier lead times, then generate reorder alerts before products run out.">
-<meta property="og:type" content="website"> <meta property="og:title" content="Warehouse Inventory Alerts — Reorder Automation"> <meta property="og:description" content="Monitor SKU stock, reorder points and supplier lead times, then generate reorder alerts before products run out."> <meta property="og:url" content="https://issamzedka.github.io/warehouse-inventory-alerts/"> <meta property="og:image" content="https://issamzedka.github.io/warehouse-inventory-alerts/cover.jpg"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:image" content="https://issamzedka.github.io/warehouse-inventory-alerts/cover.jpg"> <style>
+<style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#071410;color:#eef7f1}
 a{color:#78ffbe}.wrap{max-width:1180px;margin:auto;padding:28px 18px 56px}
 .hero{padding:34px;border:1px solid #1d4634;border-radius:24px;background:radial-gradient(700px 300px at 85% 0,#14532d66,transparent),linear-gradient(135deg,#0b241a,#071410)}
@@ -24,8 +24,29 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;
 .small{color:#9fb8aa;font-size:13px;line-height:1.5}.actions{display:flex;gap:10px;flex-wrap:wrap}.tablewrap{overflow:auto}
 .bar{height:10px;background:#123526;border-radius:999px;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:#22c55e}.bar i.lowb{background:#f59e0b}.bar i.critb{background:#ef4444}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.hero{padding:24px}}
-</style></head><body><main class="wrap">
-<section class="hero"><div class="eyebrow">Warehouse Automation Demo</div><h1>Warehouse Inventory Alerts</h1>
+*{box-sizing:border-box}html,body{overflow-x:hidden}input,select,textarea{max-width:100%;width:100%}
+/* ZedKa language switcher */
+header{flex-wrap:wrap}
+.lang{display:inline-flex;min-width:0;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid var(--border,var(--line,#1e4630));border-radius:999px;padding:3px;background:rgba(13,31,21,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:var(--muted,#a9c4b2);font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2;width:auto;margin:0}
+.lang button:hover{color:var(--green,var(--accent,#2ee06f));transform:none}
+.lang button[aria-pressed="true"]{background:var(--green,var(--accent,#22c55e));color:#04140a}
+.lang button:focus-visible{outline:2px solid var(--gold,#f4c95d);outline-offset:2px}
+@media(max-width:540px){.lang button{padding:6px 8px;font-size:.85rem}}
+[dir="rtl"] .eyebrow,[dir="rtl"] .metric small,[dir="rtl"] .col h3{letter-spacing:0}
+[dir="rtl"] th,[dir="rtl"] td{text-align:right}
+[dir="rtl"] .invoice th:last-child,[dir="rtl"] .invoice td:last-child{text-align:left}
+[dir="rtl"] .totals{margin-left:0;margin-right:auto}
+[dir="rtl"] ul{margin:8px 18px 0 0;padding-right:20px;padding-left:0}
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{text-align:right}
+[dir="rtl"] input[type="number"]{direction:ltr;text-align:left}
+[dir="rtl"] .queue-item{text-align:right}
+[dir="rtl"] .queue-item .meta{text-align:left}
+[dir="rtl"] pre{text-align:right}
+[dir="rtl"] #out-sheet{direction:ltr;text-align:left}
+[dir="rtl"] .stat b,[dir="rtl"] .stat strong,[dir="rtl"] .kpi b,[dir="rtl"] .ring,[dir="rtl"] .logo{direction:ltr;unicode-bidi:embed}
+</style><meta property="og:image" content="https://issamzedka.github.io/warehouse-inventory-alerts/cover.jpg"></head><body><main class="wrap">
+<section class="hero"><div style="display:flex;justify-content:flex-end;margin-bottom:14px;flex-wrap:wrap"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></div><div class="eyebrow">Warehouse Automation Demo</div><h1>Warehouse Inventory Alerts</h1>
 <p class="sub">Check SKU stock against reorder points and supplier lead time. The workflow calculates days of cover, suggests the reorder quantity, and prepares a supplier alert before you run out.</p>
 <div class="steps"><div class="step" id="s1">📦 Stock captured</div><div class="step" id="s2">📊 Cover calculated</div><div class="step" id="s3">⚠️ Risk scored</div><div class="step" id="s4">💬 Supplier alert ready</div></div></section>
 
@@ -127,4 +148,118 @@ $('csv').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='warehouse-inventory-alerts.csv';a.click();URL.revokeObjectURL(a.href);
 };
 loadSamples();
-</script></body></html>
+</script>
+<script>
+/* ZedKa EN/FR/AR toggle: static + dynamically generated UI text.
+   Original English is kept per node/attribute, so EN restores it exactly. */
+(function(){
+"use strict";
+var I18N={"fr": {"Warehouse Automation Demo": "Démo d'automatisation d'entrepôt", "Warehouse Inventory Alerts": "Alertes de stock en entrepôt", "Check SKU stock against reorder points and supplier lead time. The workflow calculates days of cover, suggests the reorder quantity, and prepares a supplier alert before you run out.": "Vérifiez le stock de chaque SKU par rapport au seuil de réapprovisionnement et au délai fournisseur. Le flux calcule les jours de couverture, suggère la quantité à recommander et prépare l'alerte fournisseur avant la rupture.", "📦 Stock captured": "📦 Stock enregistré", "📊 Cover calculated": "📊 Couverture calculée", "⚠️ Risk scored": "⚠️ Risque évalué", "💬 Supplier alert ready": "💬 Alerte fournisseur prête", "SKU stock check": "Contrôle du stock par SKU", "Product": "Produit", "Category": "Catégorie", "Jewellery": "Bijoux", "Electronics": "Électronique", "Fashion": "Mode", "Spare parts": "Pièces de rechange", "Packaging": "Emballage", "Food & beverage": "Alimentation et boissons", "Warehouse / location": "Entrepôt / emplacement", "Current stock (units)": "Stock actuel (unités)", "Reorder point (units)": "Seuil de réapprovisionnement (unités)", "Average sales / day": "Ventes moyennes / jour", "Supplier lead time (days)": "Délai fournisseur (jours)", "Target cover after reorder (days)": "Couverture visée après réapprovisionnement (jours)", "Unit cost": "Coût unitaire", "Supplier": "Fournisseur", "Currency": "Devise", "Run automation": "Lancer l'automatisation", "Load sample inventory": "Charger l'inventaire d'exemple", "Demo logic runs in your browser. In production this connects to Shopify/ERP/WMS, Sheets, email and WhatsApp.": "La logique de la démo tourne dans votre navigateur. En production, elle se connecte à Shopify/ERP/WMS, Sheets, l'e-mail et WhatsApp.", "Reorder result": "Résultat du réapprovisionnement", "Status": "Statut", "Days of cover": "Jours de couverture", "Suggested reorder": "Quantité suggérée", "Run the automation to score this SKU.": "Lancez l'automatisation pour évaluer ce SKU.", "Supplier alert": "Alerte fournisseur", "Your ready-to-send supplier message will appear here.": "Votre message fournisseur prêt à envoyer apparaîtra ici.", "Copy alert": "Copier l'alerte", "Copied ✓": "Copié ✓", "Export inventory CSV": "Exporter l'inventaire en CSV", "Inventory dashboard": "Tableau de bord des stocks", "SKUs": "SKU", "Critical": "Critique", "Low stock": "Stock faible", "Healthy": "Sain", "Stock value": "Valeur du stock", "SKU / product": "SKU / produit", "Location": "Emplacement", "Stock": "Stock", "Cover": "Couverture", "Reorder qty": "Qté à recommander", "Order value": "Valeur de la commande", "Built by Issam — AI automation & e-commerce specialist.": "Conçu par Issam — spécialiste en automatisation IA et e-commerce.", "Portfolio": "Portfolio"}, "ar": {"Warehouse Automation Demo": "عرض للأنظمة الذكية في المستودعات", "Warehouse Inventory Alerts": "تنبيهات مخزون المستودع", "Check SKU stock against reorder points and supplier lead time. The workflow calculates days of cover, suggests the reorder quantity, and prepares a supplier alert before you run out.": "قارن مخزون كل منتج (SKU) بحد إعادة الطلب ومدة توريد المورّد. يحسب النظام أيام التغطية، ويقترح كمية إعادة الطلب، ويجهّز تنبيهاً للمورّد قبل نفاد المخزون.", "📦 Stock captured": "📦 تم تسجيل المخزون", "📊 Cover calculated": "📊 تم حساب التغطية", "⚠️ Risk scored": "⚠️ تم تقييم المخاطر", "💬 Supplier alert ready": "💬 تنبيه المورّد جاهز", "SKU stock check": "فحص مخزون المنتج", "Product": "المنتج", "Category": "الفئة", "Jewellery": "المجوهرات", "Electronics": "الإلكترونيات", "Fashion": "الأزياء", "Spare parts": "قطع الغيار", "Packaging": "التغليف", "Food & beverage": "الأغذية والمشروبات", "Warehouse / location": "المستودع / الموقع", "Current stock (units)": "المخزون الحالي (بالوحدات)", "Reorder point (units)": "حد إعادة الطلب (بالوحدات)", "Average sales / day": "متوسط المبيعات اليومية", "Supplier lead time (days)": "مدة توريد المورّد (بالأيام)", "Target cover after reorder (days)": "التغطية المستهدفة بعد إعادة الطلب (بالأيام)", "Unit cost": "تكلفة الوحدة", "Supplier": "المورّد", "Currency": "العملة", "Run automation": "تشغيل النظام", "Load sample inventory": "تحميل مخزون تجريبي", "Demo logic runs in your browser. In production this connects to Shopify/ERP/WMS, Sheets, email and WhatsApp.": "يعمل منطق هذا العرض في متصفحك. في بيئة العمل الحقيقية يتصل بـ Shopify/ERP/WMS وSheets والبريد الإلكتروني وواتساب.", "Reorder result": "نتيجة إعادة الطلب", "Status": "الحالة", "Days of cover": "أيام التغطية", "Suggested reorder": "الكمية المقترحة لإعادة الطلب", "Run the automation to score this SKU.": "شغّل النظام لتقييم هذا المنتج.", "Supplier alert": "تنبيه المورّد", "Your ready-to-send supplier message will appear here.": "ستظهر هنا رسالتك الجاهزة للإرسال إلى المورّد.", "Copy alert": "نسخ التنبيه", "Copied ✓": "تم النسخ ✓", "Export inventory CSV": "تصدير المخزون بصيغة CSV", "Inventory dashboard": "لوحة متابعة المخزون", "SKUs": "المنتجات (SKU)", "Critical": "حرج", "Low stock": "مخزون منخفض", "Healthy": "سليم", "Stock value": "قيمة المخزون", "SKU / product": "SKU / المنتج", "Location": "الموقع", "Stock": "المخزون", "Cover": "التغطية", "Reorder qty": "كمية إعادة الطلب", "Order value": "قيمة الطلب", "Built by Issam — AI automation & e-commerce specialist.": "من إعداد Issam — متخصص في الأنظمة الذكية والتجارة الإلكترونية.", "Portfolio": "معرض الأعمال"}},PATTERNS={"fr": [["^([\\d.,]+) days$", "", "$1 jours"], ["^([\\d.,]+) units$", "", "$1 unités"], ["out of stock", "", "rupture de stock"], ["stock runs out in ([\\d.]+) days, before (\\d+)-day supplier lead time", "", "le stock s'épuise dans $1 jours, avant le délai fournisseur de $2 jours"], ["at/below reorder point \\(([\\d.,]+) units\\)", "", "au niveau ou sous le seuil de réapprovisionnement ($1 unités)"], ["([\\d.]+) days of cover, above reorder point", "", "$1 jours de couverture, au-dessus du seuil de réapprovisionnement"], ["• Stock value: ", "", "• Valeur du stock : "], ["• Order value: ", "", "• Valeur de la commande : "], ["^URGENT REORDER REQUEST", "m", "DEMANDE DE RÉAPPROVISIONNEMENT URGENTE"], ["^Reorder request", "m", "Demande de réapprovisionnement"], ["^Stock update — no urgent reorder", "m", "Point sur le stock — pas de réapprovisionnement urgent"], ["^Hello ", "m", "Bonjour "], ["^Product: ", "m", "Produit : "], ["^Warehouse: ", "m", "Entrepôt : "], ["^Current stock: ([\\d.,]+) units \\(([\\d.]+) days of cover\\)", "m", "Stock actuel : $1 unités ($2 jours de couverture)"], ["^Reorder point: ([\\d.,]+) units", "m", "Seuil de réapprovisionnement : $1 unités"], ["^Requested quantity: ([\\d.,]+) units", "m", "Quantité demandée : $1 unités"], ["^Estimated order value: ", "m", "Valeur estimée de la commande : "], ["Please confirm availability, unit price and delivery date within (\\d+) days\\. Thank you\\.", "", "Merci de confirmer la disponibilité, le prix unitaire et la date de livraison sous $1 jours."]], "ar": [["^([\\d.,]+) days$", "", "$1 أيام"], ["^([\\d.,]+) units$", "", "$1 وحدة"], ["out of stock", "", "نفد المخزون"], ["stock runs out in ([\\d.]+) days, before (\\d+)-day supplier lead time", "", "ينفد المخزون خلال $1 أيام، قبل مدة توريد المورّد البالغة $2 أيام"], ["at/below reorder point \\(([\\d.,]+) units\\)", "", "عند حد إعادة الطلب أو دونه ($1 وحدة)"], ["([\\d.]+) days of cover, above reorder point", "", "$1 أيام من التغطية، فوق حد إعادة الطلب"], ["• Stock value: ", "", "• قيمة المخزون: "], ["• Order value: ", "", "• قيمة الطلب: "], ["^URGENT REORDER REQUEST", "m", "طلب إعادة توريد عاجل"], ["^Reorder request", "m", "طلب إعادة توريد"], ["^Stock update — no urgent reorder", "m", "تحديث المخزون — لا حاجة لإعادة توريد عاجلة"], ["^Hello ", "m", "مرحباً "], ["^Product: ", "m", "المنتج: "], ["^Warehouse: ", "m", "المستودع: "], ["^Current stock: ([\\d.,]+) units \\(([\\d.]+) days of cover\\)", "m", "المخزون الحالي: $1 وحدة ($2 أيام من التغطية)"], ["^Reorder point: ([\\d.,]+) units", "m", "حد إعادة الطلب: $1 وحدة"], ["^Requested quantity: ([\\d.,]+) units", "m", "الكمية المطلوبة: $1 وحدة"], ["^Estimated order value: ", "m", "القيمة التقديرية للطلب: "], ["Please confirm availability, unit price and delivery date within (\\d+) days\\. Thank you\\.", "", "يرجى تأكيد التوفر وسعر الوحدة وتاريخ التسليم خلال $1 أيام. شكراً لك."]]},META={"en": {"title": "Warehouse Inventory Alerts — Reorder Automation", "langLabel": "Language", "desc": "Monitor SKU stock, reorder points and supplier lead times, then generate reorder alerts before products run out."}, "fr": {"title": "Alertes de stock en entrepôt — Réapprovisionnement automatisé", "langLabel": "Langue", "desc": "Surveillez le stock par SKU, les seuils de réapprovisionnement et les délais fournisseurs, et générez des alertes avant la rupture."}, "ar": {"title": "تنبيهات مخزون المستودع — إعادة الطلب التلقائية", "langLabel": "اللغة", "desc": "راقب مخزون المنتجات وحدود إعادة الطلب ومدد توريد المورّدين، وأنشئ تنبيهات إعادة الطلب قبل نفاد المنتجات."}},EXCLUDE="";
+var cur="en",tracked=[],attrTracked=[],btns=[].slice.call(document.querySelectorAll(".lang button[data-lang]"));
+/* Options without a value attribute would otherwise change value when their
+   label is translated, which could alter demo logic (e.g. channel scoring).
+   Pin each such option's value to its original English label first. */
+[].slice.call(document.querySelectorAll("option")).forEach(function(o){
+  if(!o.hasAttribute("value"))o.setAttribute("value",o.textContent.trim());});
+function excluded(el){
+  return !el||!!el.closest("script,style,textarea,.lang"+(EXCLUDE?","+EXCLUDE:""));}
+function translate(s,l){
+  if(l==="en"||!s||!s.trim())return s;
+  var dict=I18N[l]||{},trim=s.trim(),key=trim.replace(/\s+/g," ");
+  if(Object.prototype.hasOwnProperty.call(dict,trim)||Object.prototype.hasOwnProperty.call(dict,key)){
+    var v=Object.prototype.hasOwnProperty.call(dict,trim)?dict[trim]:dict[key];
+    return s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0];}
+  var out=s,pats=PATTERNS[l]||[];
+  for(var i=0;i<pats.length;i++){out=out.replace(new RegExp(pats[i][0],pats[i][1]||"g"),pats[i][2]);}
+  return out;}
+function revOrig(s){
+  /* If the app restores a label it read while translated (e.g. copy buttons),
+     map the translated value back to its English original. */
+  if(cur==="en")return s;
+  var dict=I18N[cur]||{},trim=s.trim();
+  for(var k in dict)if(dict[k]===trim)
+    return s.match(/^\s*/)[0]+k+s.match(/\s*$/)[0];
+  return s;}
+function trackText(n){
+  for(var i=0;i<tracked.length;i++)if(tracked[i].n===n)return tracked[i];
+  var it={n:n,orig:revOrig(n.nodeValue),applied:n.nodeValue};tracked.push(it);return it;}
+function collectText(root){
+  if(root.nodeType===3){if(root.nodeValue.trim()&&!excluded(root.parentElement))trackText(root);return;}
+  if(root.nodeType!==1||excluded(root))return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    return (n.nodeValue.trim()&&!excluded(n.parentElement))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  while(w.nextNode())trackText(w.currentNode);}
+var ATTRS=["placeholder","aria-label","title","alt"];
+function collectAttrs(root){
+  var els=[];
+  if(root.nodeType===1){els.push(root);
+    [].slice.call(root.querySelectorAll("[placeholder],[aria-label],[title],[alt]")).forEach(function(e){els.push(e);});}
+  els.forEach(function(el){
+    if(excluded(el))return;
+    ATTRS.forEach(function(a){
+      if(!el.hasAttribute(a))return;
+      for(var i=0;i<attrTracked.length;i++)
+        if(attrTracked[i].el===el&&attrTracked[i].a===a)return;
+      attrTracked.push({el:el,a:a,orig:el.getAttribute(a),applied:el.getAttribute(a)});});});}
+function apply(){
+  tracked=tracked.filter(function(it){return it.n.isConnected;});
+  tracked.forEach(function(it){
+    var v=translate(it.orig,cur);
+    if(it.n.nodeValue!==v)it.n.nodeValue=v;
+    it.applied=v;});
+  attrTracked=attrTracked.filter(function(it){return it.el.isConnected;});
+  attrTracked.forEach(function(it){
+    var v=translate(it.orig,cur);
+    if(it.el.getAttribute(it.a)!==v)it.el.setAttribute(it.a,v);
+    it.applied=v;});}
+var observer=new MutationObserver(function(muts){
+  observer.disconnect();
+  muts.forEach(function(m){
+    if(m.type==="characterData"){
+      var n=m.target;
+      if(!n.nodeValue.trim()||excluded(n.parentElement))return;
+      var it=trackText(n);
+      if(n.nodeValue!==it.applied)it.orig=revOrig(n.nodeValue);
+    }else if(m.type==="attributes"){
+      var el=m.target;
+      if(excluded(el)||ATTRS.indexOf(m.attributeName)<0)return;
+      collectAttrs(el);
+      attrTracked.forEach(function(it){
+        if(it.el===el&&it.a===m.attributeName&&el.getAttribute(it.a)!==it.applied)
+          it.orig=el.getAttribute(it.a);});
+    }else{
+      [].slice.call(m.addedNodes).forEach(function(node){collectText(node);collectAttrs(node);});
+    }});
+  apply();observe();});
+function observe(){
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true,
+    attributes:true,attributeFilter:ATTRS});}
+function setLang(l,fromClick){
+  if(["en","fr","ar"].indexOf(l)<0)l="en";
+  cur=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+  observer.disconnect();apply();observe();
+  var m=META[l];
+  if(m){document.title=m.title;
+    var md=document.querySelector('meta[name="description"]');
+    if(md)md.setAttribute("content",m.desc);
+    var sw=document.querySelector(".lang");
+    if(sw)sw.setAttribute("aria-label",m.langLabel);}
+  btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false");});
+  try{localStorage.setItem("zedkaLang",l);}catch(e){}
+  if(fromClick){try{var u=new URL(location.href);u.searchParams.set("lang",l);
+    history.replaceState(null,"",u);}catch(e){}}}
+btns.forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang,true);});});
+/* Translate known alert() messages too, without touching their logic. */
+var nativeAlert=window.alert;
+window.alert=function(msg){nativeAlert.call(window,translate(String(msg),cur));};
+collectText(document.body);collectAttrs(document.body);
+var start="en";
+try{var q=new URLSearchParams(location.search).get("lang");
+  start=q||localStorage.getItem("zedkaLang")||"en";}catch(e){}
+setLang(start,false);
+observe();
+})();
+</script>
+</body></html>
